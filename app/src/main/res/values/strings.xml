@@ -1,0 +1,17 @@
+<resources>
+    <string name="trial_title">Gratis y sin publicidad</string>
+    <string name="trial_details">X7 es una versión de prueba sin soporte técnico. La velocidad, la estabilidad y las funciones disponibles pueden variar entre dispositivos Android.</string>
+    <string name="trial_responsibility">Usa la app bajo tu responsabilidad y revisa las respuestas de la IA.</string>
+    <string name="trademark">X7 es una marca registrada por Neux7z SL.</string>
+    <string name="contact_email" translatable="false">contacto@neux7z.com</string>
+    <string name="download_progress">%1$d %% · %2$s</string>
+    <string name="pausing">Pausando…</string>
+    <string name="shield_action">X7 Shield</string>
+    <string name="shield_shared">Revisar también al compartir con el chat</string>
+    <string name="shield_working">Analizando con Qwen en este dispositivo…</string>
+    <string name="shield_opinion">Opinión de la IA · Puede equivocarse\n\n%1$s</string>
+    <string name="privacy_blank">Escribe el texto que quieres revisar.</string>
+    <string name="privacy_invalid">Comprueba que cada término aparezca en el texto y que el texto no supere 64 KB.</string>
+    <string name="privacy_none">No se ocultó ningún dato. Añade los términos que quieras ocultar.</string>
+    <string name="privacy_confirm">He revisado el texto</string>
+</resources>
