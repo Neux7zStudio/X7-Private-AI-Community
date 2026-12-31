@@ -2,13 +2,13 @@
 
 A private AI assistant for Android, iPhone and iPad. Write a draft, ask about a photo or transcribe a voice note on your device. Once the models are installed, you can switch to airplane mode and keep working.
 
-**Free · No ads · No account · No API key**
+**Free · No ads · No X7 account · No API key**
 
 The interface is in Spanish. You can chat and dictate in other languages. Results vary by language, device and available memory.
 
 **Source-only release.** Build and sign your own copy for [Android](#build-for-android) or [iPhone and iPad](#build-for-apple-devices).
 
-[Download the source with native dependencies](https://github.com/SYLVARCON2049/X7-Private-AI-Community/releases/download/v0.8.0/X7-Private-AI-Community-0.8.0-source.zip) · [Verify the source archive](https://github.com/SYLVARCON2049/X7-Private-AI-Community/releases/download/v0.8.0/SHA256SUMS.txt)
+[Download the source with native dependencies](https://github.com/Neux7zStudio/X7-Private-AI-Community/releases/download/v0.8.0/X7-Private-AI-Community-0.8.0-source.zip) · [Verify the source archive](https://github.com/Neux7zStudio/X7-Private-AI-Community/releases/download/v0.8.0/SHA256SUMS.txt)
 
 <p>
   <img src="screenshots/01-chat.png" width="30%" alt="X7 chat start screen with writing and summarizing shortcuts">
@@ -47,7 +47,7 @@ Hugging Face and its delivery network receive your IP address and file requests 
 
 ## Build from source
 
-Use the [source archive with native dependencies](https://github.com/SYLVARCON2049/X7-Private-AI-Community/releases/download/v0.8.0/X7-Private-AI-Community-0.8.0-source.zip) or clone this repository. The build downloads missing native sources from pinned upstream revisions and verifies them against [SHA-256 hashes](dependencies/sha256.json). A network connection is also needed to resolve Gradle dependencies on the first Android build. Use Python 3.12 or newer, or 3.11 with tar extraction filters.
+Use the [source archive with native dependencies](https://github.com/Neux7zStudio/X7-Private-AI-Community/releases/download/v0.8.0/X7-Private-AI-Community-0.8.0-source.zip) or clone this repository. The build downloads missing native sources from pinned upstream revisions and verifies them against [SHA-256 hashes](dependencies/sha256.json). A network connection is also needed to resolve Gradle dependencies on the first Android build. Use Python 3.12 or newer, or 3.11 with tar extraction filters.
 
 ### Build for Android
 
@@ -63,12 +63,24 @@ This builds the native engines, runs the Android unit tests and produces `app/bu
 
 Use an Apple silicon Mac with Xcode, the iOS SDK, CMake 3.28 or newer, Python and XcodeGen on your PATH.
 
+**Apple account and signing requirements**
+
+- **Simulator** — You can build and run X7 in the iOS Simulator without joining the Apple Developer Program.
+- **Your iPhone or iPad** — Sign in to Xcode with your Apple Account. A free Personal Team is enough for testing on your own device. Free provisioning profiles expire after seven days. Rebuild and reinstall the app when the profile expires.
+- **TestFlight or the App Store** — Distribution requires [Apple Developer Program membership](https://developer.apple.com/help/account/basics/about-your-developer-account/).
+
+From the repository root, run the following commands.
+
 ```sh
 python3 build.py ios
 open ios/X7PrivateAI.xcodeproj
 ```
 
-The script builds llama.cpp and the Whisper framework for devices and the simulator. It then generates the project from [project.yml](ios/project.yml). Set your identifiers there if you want to keep them across regenerations. In Xcode, choose your own Apple development team for both the app and the extension. The extension's identifier must start with the app's identifier followed by a period. Select the X7PrivateAI scheme and run it on your device.
+The script builds llama.cpp and the Whisper framework for devices and the simulator. It then generates the Xcode project from [project.yml](ios/project.yml).
+
+For a physical device, open **Signing & Capabilities** in Xcode and select the same team for both targets, `X7PrivateAI` and `X7ShieldAction`. Use a unique bundle ID for the app and append `.shield` to it for the extension. To keep these IDs when regenerating the project, set them in [project.yml](ios/project.yml).
+
+Select the `X7PrivateAI` scheme, choose your device or simulator, and click **Run**.
 
 ### Test the shared privacy code
 
